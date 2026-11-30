@@ -1,4 +1,3 @@
-
 body.launcher-active { padding: 0; background: #002b36; }
 
 .mode-launcher {
@@ -409,14 +408,8 @@ body.fancy-active {
 .retro-shell .social-arrow { margin-left: auto; color: #268bd2; }
 
 .retro-shell .music-player { margin-top: 9px; }
-.retro-shell .music-player iframe { display: block; width: 100%; min-height: 200px; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 0; }
-.retro-shell .music-sound-button { margin-top: 8px; padding: 5px 10px; border: 1px solid #586e75; border-radius: 3px; background: #268bd2; color: #fdf6e3; font: bold 12px Tahoma, sans-serif; }
-.retro-shell .music-sound-button:hover { background: #2aa198; color: #002b36; }
-.retro-shell .music-sound-button[hidden] { display: none; }
-.retro-shell .music-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100px; gap: 2px; border: 1px dashed #93a1a1; border-radius: 3px; background: #eee8d5; text-align: center; }
-.retro-shell .music-placeholder > span { color: #b58900; font-size: 25px; }
-.retro-shell .music-placeholder strong { color: #073642; }
-.retro-shell .music-placeholder small { color: #586e75; }
+.retro-shell .music-player iframe { display: block; width: 100%; max-width: 700px; height: 120px; border: 0; }
+.retro-shell .music-album-link { color: #268bd2; }
 
 .retro-page-footer { margin-top: 0; padding: 13px; border-top: 1px solid #93a1a1; background: #eee8d5; color: #586e75; font: 11px Tahoma, sans-serif; text-align: center; }
 .retro-statusbar { display: flex; justify-content: space-between; padding: 3px 8px; border-top: 1px solid #93a1a1; color: #586e75; font: 11px Tahoma, sans-serif; }
@@ -468,8 +461,7 @@ body.fancy-active[data-fancy-theme="dark"] .retro-site-mark { background: #002b3
 body.fancy-active[data-fancy-theme="dark"] .retro-site-header h1,
 body.fancy-active[data-fancy-theme="dark"] .retro-welcome h2,
 body.fancy-active[data-fancy-theme="dark"] .retro-location strong,
-body.fancy-active[data-fancy-theme="dark"] .birthday-countdown strong,
-body.fancy-active[data-fancy-theme="dark"] .retro-shell .music-placeholder strong { color: #eee8d5; }
+body.fancy-active[data-fancy-theme="dark"] .birthday-countdown strong { color: #eee8d5; }
 body.fancy-active[data-fancy-theme="dark"] .retro-kicker,
 body.fancy-active[data-fancy-theme="dark"] .retro-tagline,
 body.fancy-active[data-fancy-theme="dark"] .retro-sidebar dt,
@@ -478,7 +470,7 @@ body.fancy-active[data-fancy-theme="dark"] .retro-location,
 body.fancy-active[data-fancy-theme="dark"] .birthday-tracker > p,
 body.fancy-active[data-fancy-theme="dark"] .birthday-countdown span,
 body.fancy-active[data-fancy-theme="dark"] .retro-shell .social-text small,
-body.fancy-active[data-fancy-theme="dark"] .retro-shell .music-placeholder small,
+body.fancy-active[data-fancy-theme="dark"] .retro-shell .music-album-link,
 body.fancy-active[data-fancy-theme="dark"] .retro-page-footer { color: #93a1a1; }
 body.fancy-active[data-fancy-theme="dark"] .retro-site-nav { background: #073642; }
 body.fancy-active[data-fancy-theme="dark"] .retro-site-nav a { border-color: #586e75; }
@@ -504,7 +496,6 @@ body.fancy-active[data-fancy-theme="dark"] .retro-shell a.fancy-social-item:hove
 body.fancy-active[data-fancy-theme="dark"] .retro-shell a.fancy-social-item:focus-visible { background: #073642; color: #2aa198; }
 body.fancy-active[data-fancy-theme="dark"] .birthday-countdown > div,
 body.fancy-active[data-fancy-theme="dark"] .retro-shell .social-icon { border-color: #586e75; background: #002b36; }
-body.fancy-active[data-fancy-theme="dark"] .retro-shell .music-placeholder { border-color: #586e75; background: #073642; }
 body.fancy-active[data-fancy-theme="dark"] .visitor-celebration { border-color: #586e75; background: #073642; color: #eee8d5; }
 
 @media (max-width: 720px) {
