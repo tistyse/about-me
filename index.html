@@ -236,7 +236,7 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
                     document.getElementById('visitor-celebration-heading').textContent = `Visitor #${count}!`;
                     document.getElementById('visitor-celebration-message').textContent = count === 100
                         ? "You're the 100th visitor. Thank you for stopping by! ♡"
-                        : "You're the 1205th visitor. That's my birthday number! Thank you for being here ♡";
+                        : "You're the 1205th visitor. That's my birthday number! Thank you for being here :3";
                     document.getElementById('visitor-celebration').hidden = false;
                 }
             } catch {
@@ -606,6 +606,7 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
                 return runCommand(text, output);
             }
             if (command === 'pwd') return runCommand(text, currentPath());
+            if (command === 'tabby cat') return runCommand(text, 'my beloved <3');
             if (command === 'fancy-mode') {
                 return startFancyMode(text);
             }
