@@ -1,0 +1,193 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cascadia Code", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.2;
+  color: #839496;
+  background-color: #002b36;
+  padding: 24px;
+  font-size: 24px;
+}
+
+header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #3498db;
+}
+
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+button {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #2980b9;
+}
+
+footer {
+  background-color: #2c3e50;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+.terminal {
+  white-space: normal;
+  background-color: #002b36;
+  padding: 15px;
+  border-radius: 4px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+pre {
+  margin: 0;
+  color: #839496;
+}
+
+.prompt {
+  color: #93a1a1;
+  margin-bottom: 10px;
+  white-space: pre;
+}
+
+#boot-banner {
+  margin-bottom: 1em;
+}
+
+.tree-line {
+  white-space: pre;
+}
+
+.userprompt {
+  color: #586E75;
+  margin-bottom: 10px;
+}
+
+.folder {
+  color: #859900;
+}
+
+.file {
+    color: #839496;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.file:hover {
+    color: #268bd2;
+    text-decoration: underline;
+}
+
+.clickable-folder {
+  cursor: pointer;
+}
+
+.clickable-folder:hover {
+  color: #268bd2;
+  text-decoration: underline;
+}
+
+.file-content {
+  white-space: pre-wrap;
+}
+
+.launch-progress {
+  color: #2aa198;
+}
+
+.social-link,
+.social-link-pending {
+  color: #839496;
+  text-decoration: none;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  color: #268bd2;
+  text-decoration: underline;
+}
+
+.social-link-pending {
+  cursor: default;
+}
+
+.command-line {
+  display: flex;
+  align-items: baseline;
+}
+
+.command-line[hidden],
+.boot-command[hidden],
+#boot-banner[hidden] {
+  display: none;
+}
+
+.command-line .prompt {
+  flex: none;
+}
+
+.command-input {
+  flex: 1;
+  min-width: 1ch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #b58900;
+  font: inherit;
+  line-height: inherit;
+  caret-color: #93a1a1;
+}
+
+.prompt { color: #93a1a1; }
+.branch { color: #586e75; }
+.folder { color: #859900; }
+.userprompt { color: #b58900; }
+
+.branch {
+  color: #2aa198;
+}
+
+.terminal[hidden],
+.fancy-shell[hidden] {
+  display: none;
+}
