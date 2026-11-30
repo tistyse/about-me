@@ -577,6 +577,12 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
                 window.open(url, '_blank', 'noopener,noreferrer');
                 return;
             }
+            if (normalizedCommand === atob('dGFiYnkgY2F0')) {
+                return runCommand(text, atob('bXkgYmVsb3ZlZCA8Mw=='));
+            }
+            if (normalizedCommand === atob('MjV0aCBvZiBOb3YuIGF0IDc6MDggQU0gS1NU')) {
+                return runCommand(text, atob('d2hlbiBpdCBhbGwgYmVnaW5uZWQ='));
+            }
             const [name, ...args] = text.split(/\s+/);
             const command = name.toLowerCase();
             const argument = args.join(' ').replace(/^["']|["']$/g, '');
@@ -606,7 +612,6 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
                 return runCommand(text, output);
             }
             if (command === 'pwd') return runCommand(text, currentPath());
-            if (command === 'tabby cat') return runCommand(text, 'my beloved <3');
             if (command === 'fancy-mode') {
                 return startFancyMode(text);
             }
