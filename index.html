@@ -2,142 +2,742 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduction</title>
+    <title>mdtk | Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=terminal-retro-1">
+    <link rel="stylesheet" href="retro.css?v=fancy-theme-1">
 </head>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="reset.css">
-<link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.min.css"/>
-<script src="./javascript.js"></script>
-<body>
-<!-- header -->
-        <div class="head_back">
-            <nav class="nav_bar">
-                <ul>
-                    <li><a href="#">#1</a></li>
-                    <li><a href="#about_me">#2</a></li>
-                    <li><a href="#want_to_be">#3</a></li>
-                    <li><a href="#footer_box">#4</a></li>
-                </ul>
-            </nav>
-            <div class="main_head">
-                <h1>
-                    "Hello"</br>
-                    I'm SangYoung
-                </h1>
-                <p>
-                    저의 열정과 배움의 자세로</br>
-                    성장하는 프론트엔드 개발자가 되고싶습니다!
-                </p>
-            </div>
+<body class="launcher-active">
+    <div id="mode-launcher" class="mode-launcher">
+        <div class="mode-launcher-heading"><span>mdtk.exe</span><h1>How would you like to open it?</h1><p>Please choose a window to continue.</p><p class="mode-visit-count">Visits: <strong data-visitor-count>...</strong></p></div>
+        <div class="mode-options">
+            <button class="mode-window mode-window-terminal" type="button" onclick="openAsTerminal()">
+                <span class="mode-window-title"><span aria-hidden="true">&gt;_</span> Windows PowerShell <span class="mode-window-controls" aria-hidden="true">_ □ ×</span></span>
+                <span class="mode-window-preview mode-terminal-preview"><span>Windows PowerShell 5.1</span><span>PS C:\Users\mdtk&gt; <i>_</i></span></span>
+                <span class="mode-window-action">Open as terminal <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="mode-window mode-window-fancy" type="button" onclick="openWithFancyMode()">
+                <span class="mode-window-title"><span aria-hidden="true">e</span> mdtk's corner <span class="mode-window-controls" aria-hidden="true">_ □ ×</span></span>
+                <span class="mode-window-preview mode-fancy-preview"><strong>m. &nbsp; mdtk's corner</strong><span>Home &nbsp; | &nbsp; About Me &nbsp; | &nbsp; My Links &nbsp; | &nbsp; Music</span><small>Hello there. Please make yourself at home.</small></span>
+                <span class="mode-window-action">Open with fancy-mode <span aria-hidden="true">→</span></span>
+            </button>
         </div>
+    </div>
 
-<!-- section 1 -->
-        <section id="about_me">
-            <div class="about_head">
-                <h2>
-                    About me
-                </h2>
-                <h1>
-                    I want</br>
-                    Frontend Dev.
-                    
-                </h1>
-            </div>
-            <div class="about_box">
-                <div class="profile_box">
-                    <i class="fas fa-id-card"></i>
-                    <strong>
-                    이름 : 박상용</br>
-                    생년월일 : 1999년 1월 31일</br>
-                    전화번호 : 01075674883</br>
-                    </strong>
-                </div>
-                <div class="favorites_box">
-                    <i class="fas fa-fire-alt"></i>
-                    <strong>
-                        
-                        장점 : 열정!</br>
-                        취미 : 추리소설 읽기</br>
-                        좋아하는 것 : 강아지
-                    </strong>
-                </div>
-                <div class="skill_box">
-                    <i class="fas fa-seedling"></i>
-                    <strong>
-                        Html,Css,Javascript</br>
-                        나머지 진행중...
-                    </strong>
-                </div>
-            </div>
-        </section>
+    <div id="visitor-celebration" class="visitor-celebration" role="status" hidden>
+        <div class="visitor-celebration-title"><strong id="visitor-celebration-heading"></strong><button type="button" aria-label="Close congratulations" onclick="document.getElementById('visitor-celebration').hidden = true">×</button></div>
+        <p id="visitor-celebration-message"></p>
+    </div>
 
-<!-- section 2 -->
-        <section id="want_to_be">
-            <div class="want_head">
-                <h2>
-                    want to be
-                </h2>
-                <h1>
-                    저는 이런 사람이 되고 싶습니다.
-                </h1>
+    <div class="terminal" hidden>
+        <div id="terminal-content"><div id="boot-banner" hidden><div>Windows PowerShell 5.1</div><div>Copyright (C) Microsoft Corporation. All rights reserved.</div></div><div id="boot-cd" class="boot-command" hidden><span class="prompt">PS C:\Users> </span><span class="userprompt"></span></div><div id="boot-tree" class="boot-command" hidden><span class="prompt">PS C:\Users\mdtk> </span><span class="userprompt"></span></div><div id="tree-output"></div></div><div id="terminal-history" aria-live="polite"></div><div id="active-prompt" class="command-line" hidden><span class="prompt">PS C:\Users\mdtk> </span><input id="command-input" class="command-input" aria-label="Terminal command" autocomplete="off" spellcheck="false"></div></div>
+
+    <template id="tree-template">
+        <div class="tree-line">Folder PATH listing</div>
+        <div class="tree-line">Volume serial number is BEBC-7A3A</div>
+        <div class="tree-line"><span class="folder clickable-folder" onclick="changeDirectory('root')">C:.</span></div>
+        <div class="tree-line"><span class="branch">│   </span><span class="file" onclick="showFile('mdtk.readme', 'root')">mdtk.readme</span></div>
+        <div class="tree-line"><span class="branch">│   </span><span class="file" onclick="showFile('README.md', 'root')">README.md</span></div>
+        <div class="tree-line"><span class="branch">│</span></div>
+        <div class="tree-line"><span class="branch">├───</span><span class="folder clickable-folder" onclick="changeDirectory('data')">data</span></div>
+        <div class="tree-line"><span class="branch">│       </span><span class="file" onclick="showFile('config.json', 'data')">config.json</span></div>
+        <div class="tree-line"><span class="branch">│</span></div>
+        <div class="tree-line"><span class="branch">└───</span><span class="folder clickable-folder" onclick="showSocial()">social</span></div>
+        <div class="tree-line"><span class="branch">        </span><span class="file" onclick="showFile('Modern.spotify', 'social')">Modern.spotify</span></div>
+        <div class="tree-line"><span class="branch">        </span><span class="file" onclick="showFile('Modern.steam', 'social')">Modern.steam</span></div>
+        <div class="tree-line"><span class="branch">        </span><span class="file" onclick="showFile('tistyse.github', 'social')">tistyse.github</span></div>
+        <div class="tree-line"><span class="branch">        </span><span class="file" onclick="showFile('dev_morn.discord', 'social')">dev_morn.discord</span></div>
+    </template>
+
+    <main id="fancy-mode" class="fancy-shell retro-shell" hidden>
+        <div class="retro-browser">
+            <header class="retro-titlebar">
+                <span class="retro-ie-icon" aria-hidden="true">e</span>
+                <span>mdtk's corner</span>
+                <span class="retro-window-controls" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+            </header>
+            <div class="retro-menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span></div>
+            <div class="retro-toolbar">
+                <button type="button" class="retro-tool" onclick="showTerminal()" title="Return to terminal"><span aria-hidden="true">◀</span> Back</button>
+                <a href="#overview" class="retro-tool"><span aria-hidden="true">⌂</span> Home</a>
+                <span class="retro-toolbar-separator" aria-hidden="true"></span>
+                <span class="retro-toolbar-label">Welcome to my little corner of the web.</span>
+                <label class="retro-theme-control">Theme
+                    <select id="fancy-theme-select" aria-label="Fancy mode theme">
+                        <option value="system">System</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </label>
+                <button type="button" class="retro-tool retro-terminal-tool" onclick="showTerminal()"><span aria-hidden="true">&gt;_</span> Terminal</button>
             </div>
-            <div class="want_bigbox1">
-                <div class="want_box1">
-                    <div class="text_box">
-                        <h1>
-                            하루하루,</br>
-                            최선을 다하고 싶습니다.
-                        </h1>
+            <div class="retro-addressbar"><span>Address</span><div class="retro-address">http://www.mdtk.home/</div><a href="#overview" class="retro-go">Go</a></div>
+
+            <div class="retro-page" id="overview">
+                <div class="retro-site-header">
+                    <div class="retro-site-mark" aria-hidden="true">m.</div>
+                    <div><p class="retro-kicker">THE OFFICIAL HOMEPAGE OF</p><h1>mdtk's corner</h1><p class="retro-tagline">Hello there. Please make yourself at home.</p></div>
+                    <span class="retro-online">● ONLINE</span>
+                </div>
+                <div class="retro-site-nav"><a href="#overview">Home</a><a href="#about">About Me</a><a href="#social">My Links</a><a href="#music">Music</a></div>
+
+                <div class="retro-page-layout">
+                    <aside class="retro-sidebar" aria-label="Site navigation">
+                        <div class="retro-box-title">NAVIGATION</div>
+                        <nav><a href="#overview">⌂ &nbsp; Home</a><a href="#about">✎ &nbsp; About Me</a><a href="#social">↗ &nbsp; My Links</a><a href="#music">♫ &nbsp; Music</a></nav>
+                        <div class="retro-box-title">SITE INFO</div>
+                        <dl><dt>Owner</dt><dd>Modern</dd><dt>Theme</dt><dd id="fancy-theme-status" aria-live="polite">Light (system)</dd><dt>Status</dt><dd>Online</dd><dt>Visits</dt><dd data-visitor-count>...</dd></dl>
+                        <div class="retro-sidebar-note">Best viewed with a little curiosity. :3</div>
+                    </aside>
+
+                    <div class="retro-main-content">
+                        <section class="retro-welcome"><span class="retro-welcome-star" aria-hidden="true">♡</span><div><h2>Welcome!</h2><p>Thank you for visiting. Please feel free to look around.</p></div></section>
+                        <section id="about" class="retro-section">
+                            <h2><span aria-hidden="true">■</span> About Me</h2>
+                            <div class="retro-section-body"><p>Hello, I'm Modern: a hobby Programmer, Gamer, and music enthusiast.</p><p>
+Still suffering in Depression and mood swings, but i'm here mostly.</p><p>
+Y'all should try "Zima Blue" from "Love, Death & Robots", and "Project Hail Mary". Also, "Interstellar", too.</p><p>
+aaand I love cats. seriously. I might be addicted to them. whatever, my bday is the 5th of december.</p><p>
+there should be a <button id="birthday-trigger" class="birthday-trigger" type="button" aria-expanded="false" aria-controls="birthday-tracker" onclick="toggleBirthdayTracker()">bday tracker</button> somewhere on this page. i forgor where it is, but i'm pretty sure it's still here.</p>
+<div id="birthday-tracker" class="birthday-tracker" hidden>
+    <div class="birthday-tracker-title"><strong>♡ Birthday tracker</strong><button type="button" aria-label="Close birthday tracker" onclick="toggleBirthdayTracker()">×</button></div>
+    <p>December 5 · Korea Standard Time</p>
+    <div class="birthday-countdown" role="timer">
+        <div><strong id="birthday-days">0</strong><span>days</span></div>
+        <div><strong id="birthday-hours">0</strong><span>hours</span></div>
+        <div><strong id="birthday-minutes">0</strong><span>minutes</span></div>
+        <div><strong id="birthday-seconds">0</strong><span>seconds</span></div>
+        <div><strong id="birthday-milliseconds">0</strong><span>ms</span></div>
+    </div>
+    <p id="birthday-status" class="birthday-status">Counting down...</p>
+</div><p>
+I'm from south korea, btw. so expect my English to be a bit clunky, or sound rude. tbh i dunno what i'm saying half the time.</p><p>
+thanks for visiting my little corner again, and I love you all ♡</p><p class="retro-location">Current location: <strong>C:\Users\mdtk</strong></p></div>
+                        </section>
+                        <section id="social" class="retro-section">
+                            <h2><span aria-hidden="true">■</span> My Links</h2>
+                            <div class="retro-section-body"><p>You can follow me via:</p><div id="fancy-social-links" class="fancy-social-grid"></div></div>
+                        </section>
+                        <section id="music" class="retro-section">
+                            <h2><span aria-hidden="true">■</span> Music Corner</h2>
+                            <div class="retro-section-body"><p>A little music for goobers.</p><div id="music-player" class="music-player" aria-live="polite"></div><button id="music-sound-button" class="music-sound-button" type="button" onclick="enableMusicSound()" hidden>Play with sound</button></div>
+                        </section>
                     </div>
                 </div>
-                <div class="want_box2">
-                    <div class="text_box">
-                        <h1>
-                            내일의 저는,</br>
-                        오늘보다 한층 더 발전 되고싶습니다.
-                        </h1>
-                    </div>
-                </div>
+                <footer class="retro-page-footer">© mdtk &nbsp;·&nbsp; Made by love &nbsp;·&nbsp; Solarized is the best theme</footer>
             </div>
+            <div class="retro-statusbar"><span>Rahh you can't see this lol blehhhh</span><span>◉ &nbsp; Internet</span></div>
+        </div>
+    </main>
 
-            <div class="want_bigbox2">
-                <div class="want_box3">
-                    <div class="text_box">
-                        <h1>
-                            남들에게,</br>
-                        필요한 사람이 되고싶습니다.
-                        </h1>
-                    </div>
-                </div>
-                <div class="want_box4">
-                    <div class="text_box">
-                        <h1>
-                            좋아 하는 일이,</br>
-                        하고 싶은 일이 되고싶습니다.
-                        </h1>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <script>
+        const fileContents = {
+            'mdtk.readme': "Welcome to mdtk's terminal.",
+            'dev_morn.discord': "Discord: @dev_morn",
+            'Modern.steam': "Steam: Modern",
+            'Modern.spotify': "Playlist: CatBrain OST",
+            'tistyse.github': "GitHub: github.com/mdtk",
+            'config.json': '{"theme": "solarized", "status": "online"}',
+            'README.md': "# na na na boo boo"
+        };
+        const socialLinks = {
+            'Modern.spotify': 'https://open.spotify.com/user/31mefbwjaj2tc3nggphhss7uvh6m',
+            'Modern.steam': 'https://steamcommunity.com/profiles/76561199245481968/',
+            'tistyse.github': 'https://github.com/tistyse',
+            'dev_morn.discord': 'https://discord.com/users/1156559068824076318'
+        };
+        const youtubePlaylistUrl = 'https://youtube.com/playlist?list=PLlrGzRo3d_IW0ipMxPpjqjSoxncPFF-QW&si=o9OQs821TXIRG4mz';
+        const visitorCounterWorkerUrl = 'https://mdtk-visitor-counter.tistyse.workers.dev';
+        const isLocalPreview = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+        const socialFiles = Object.keys(socialLinks);
+        const directoryFiles = {
+            root: ['mdtk.readme', 'README.md'],
+            data: ['config.json'],
+            social: socialFiles
+        };
+        const rootPath = 'C:\\Users\\mdtk';
+        let currentDirectory = 'root';
+        let luckyCount = 0;
+        const luckyurl = atob('aHR0cHM6Ly9jYXRzLWludHJvZHVjdGlvbi5zdHJhdy5wYWdlLw==');
+        const typedCommands = [];
+        let historyIndex = 0;
+        let youtubeApiPromise;
+        let youtubePlayer = null;
+        let musicSession = 0;
+        let musicFadeTimeout = null;
+        let musicFadeFrame = null;
+        let musicFadeStarted = false;
+        let birthdayFrame = null;
+        let terminalStarted = false;
+        const fancyThemeStorageKey = 'mdtk-fancy-theme';
+        const systemDarkTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        let fancyThemePreference = 'system';
 
-<!-- footer -->
-        <footer id="footer_box">
-            <h1>
-                "프론트엔드 개발자의 꿈을 향해"
-            </h1>
-            <div class="link_section">
-                <p>
-                    Copyright © Your Website 2021
-                </p>
-                <a href="https://github.com/sangyoung23/portpolio"
-                target="_blank">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-        </footer>
+        try {
+            const savedTheme = localStorage.getItem(fancyThemeStorageKey);
+            if (savedTheme === 'light' || savedTheme === 'dark') fancyThemePreference = savedTheme;
+        } catch {
+        }
+
+        function applyFancyTheme() {
+            const resolvedTheme = fancyThemePreference === 'system'
+                ? (systemDarkTheme.matches ? 'dark' : 'light')
+                : fancyThemePreference;
+            document.body.dataset.fancyTheme = resolvedTheme;
+            document.getElementById('fancy-theme-select').value = fancyThemePreference;
+            document.getElementById('fancy-theme-status').textContent =
+                `${resolvedTheme === 'dark' ? 'Dark' : 'Light'} (${fancyThemePreference === 'system' ? 'system' : 'manual'})`;
+        }
+
+        function setFancyThemePreference(preference) {
+            if (!['system', 'light', 'dark'].includes(preference)) return;
+            fancyThemePreference = preference;
+            try {
+                if (preference === 'system') localStorage.removeItem(fancyThemeStorageKey);
+                else localStorage.setItem(fancyThemeStorageKey, preference);
+            } catch {
+            }
+            applyFancyTheme();
+        }
+
+        systemDarkTheme.addEventListener('change', () => {
+            if (fancyThemePreference === 'system') applyFancyTheme();
+        });
+
+        async function countVisit() {
+            try {
+                const endpoint = `${visitorCounterWorkerUrl}${isLocalPreview ? '/preview/visit' : '/visit'}`;
+                const response = await fetch(endpoint, {
+                    method: 'POST', cache: 'no-store', referrerPolicy: 'no-referrer'
+                });
+                if (!response.ok) throw new Error(`Counter returned ${response.status}`);
+                const data = await response.json();
+                const count = Number(data.value);
+                if (!Number.isSafeInteger(count) || count < 1) throw new Error('Invalid visitor count');
+                document.querySelectorAll('[data-visitor-count]').forEach(element => {
+                    element.textContent = count.toLocaleString('en-US');
+                });
+                if (count === 100 || count === 1205) {
+                    document.getElementById('visitor-celebration-heading').textContent = `Visitor #${count}!`;
+                    document.getElementById('visitor-celebration-message').textContent = count === 100
+                        ? "You're the 100th visitor. Thank you for stopping by! ♡"
+                        : "You're the 1205th visitor. That's my birthday number! Thank you for being here ♡";
+                    document.getElementById('visitor-celebration').hidden = false;
+                }
+            } catch {
+                document.querySelectorAll('[data-visitor-count]').forEach(element => {
+                    element.textContent = 'unavailable';
+                });
+            }
+        }
+
+        function openAsTerminal() {
+            document.getElementById('mode-launcher').hidden = true;
+            document.body.classList.remove('launcher-active');
+            document.querySelector('.terminal').hidden = false;
+            document.title = 'mdtk | Terminal';
+            if (!terminalStarted) {
+                terminalStarted = true;
+                bootTerminal();
+            } else {
+                document.getElementById('active-prompt').hidden = false;
+                document.getElementById('command-input').focus();
+            }
+        }
+
+        function openWithFancyMode() {
+            document.getElementById('mode-launcher').hidden = true;
+            document.body.classList.remove('launcher-active');
+            enterFancyMode();
+        }
+
+        function getBirthdayCountdown(now = new Date()) {
+            const koreaTime = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+            const year = koreaTime.getUTCFullYear();
+            if (koreaTime.getUTCMonth() === 11 && koreaTime.getUTCDate() === 5) {
+                return { days: 0, hours: 0, minutes: 0, seconds: 0, milliseconds: 0, today: true };
+            }
+            let target = Date.UTC(year, 11, 4, 15);
+            if (target <= now.getTime()) target = Date.UTC(year + 1, 11, 4, 15);
+            const remaining = Math.max(0, target - now.getTime());
+            return {
+                days: Math.floor(remaining / 86400000),
+                hours: Math.floor(remaining % 86400000 / 3600000),
+                minutes: Math.floor(remaining % 3600000 / 60000),
+                seconds: Math.floor(remaining % 60000 / 1000),
+                milliseconds: remaining % 1000,
+                today: false
+            };
+        }
+
+        function updateBirthdayTracker() {
+            const countdown = getBirthdayCountdown();
+            document.getElementById('birthday-days').textContent = countdown.today ? 'D-DAY' : countdown.days;
+            document.getElementById('birthday-hours').textContent = String(countdown.hours).padStart(2, '0');
+            document.getElementById('birthday-minutes').textContent = String(countdown.minutes).padStart(2, '0');
+            document.getElementById('birthday-seconds').textContent = String(countdown.seconds).padStart(2, '0');
+            document.getElementById('birthday-milliseconds').textContent = String(countdown.milliseconds).padStart(3, '0');
+            document.getElementById('birthday-status').textContent = countdown.today
+                ? "D-DAY! It's my bday today! :  3"
+                : 'til December 5 in South Korea.';
+        }
+
+        function animateBirthdayTracker() {
+            updateBirthdayTracker();
+            birthdayFrame = requestAnimationFrame(animateBirthdayTracker);
+        }
+
+        function toggleBirthdayTracker() {
+            const tracker = document.getElementById('birthday-tracker');
+            const open = tracker.hidden;
+            tracker.hidden = !open;
+            document.getElementById('birthday-trigger').setAttribute('aria-expanded', String(open));
+            cancelAnimationFrame(birthdayFrame);
+            birthdayFrame = null;
+            if (open) {
+                animateBirthdayTracker();
+            }
+        }
+
+        function currentPath() {
+            return currentDirectory === 'root' ? rootPath : `${rootPath}\\${currentDirectory}`;
+        }
+
+        function createPrompt() {
+            const line = document.createElement('div');
+            line.id = 'active-prompt';
+            line.className = 'command-line';
+            const prompt = document.createElement('span');
+            prompt.className = 'prompt';
+            prompt.textContent = `PS ${currentPath()}> `;
+            const input = document.createElement('input');
+            input.id = 'command-input';
+            input.className = 'command-input';
+            input.setAttribute('aria-label', 'Terminal command');
+            input.autocomplete = 'off';
+            input.spellcheck = false;
+            input.addEventListener('keydown', handleInput);
+            line.append(prompt, input);
+            return line;
+        }
+
+        const pause = ms => new Promise(resolve => window.setTimeout(resolve, ms));
+
+        async function showBootCommand(id, text, reducedMotion) {
+            const line = document.getElementById(id);
+            line.querySelector('.userprompt').textContent = text;
+            line.hidden = false;
+            if (!reducedMotion) await pause(420);
+        }
+
+        async function bootTerminal() {
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.getElementById('boot-banner').hidden = false;
+            if (!reducedMotion) await pause(220);
+            await showBootCommand('boot-cd', 'cd mdtk', reducedMotion);
+            await showBootCommand('boot-tree', 'tree /F', reducedMotion);
+            const output = document.getElementById('tree-output');
+            output.append(document.getElementById('tree-template').content.cloneNode(true));
+            const prompt = document.getElementById('active-prompt');
+            prompt.hidden = false;
+            prompt.querySelector('.command-input').focus();
+        }
+
+        function runCommand(commandText, output) {
+            const activePrompt = document.getElementById('active-prompt');
+            activePrompt.querySelector('.command-input').remove();
+            activePrompt.removeAttribute('id');
+            const command = document.createElement('span');
+            command.className = 'userprompt';
+            command.textContent = commandText;
+            activePrompt.append(command);
+            const history = document.getElementById('terminal-history');
+            history.append(activePrompt);
+
+            if (output !== undefined) {
+                const content = document.createElement('div');
+                content.className = 'file-content';
+                if (typeof output === 'string') {
+                    content.textContent = output;
+                } else {
+                    content.append(output);
+                }
+                history.append(content);
+            }
+
+            const nextPrompt = createPrompt();
+            document.querySelector('.terminal').append(nextPrompt);
+            nextPrompt.querySelector('.command-input').focus();
+            nextPrompt.scrollIntoView({ block: 'end', behavior: 'smooth' });
+        }
+
+        function changeDirectory(directory) {
+            if (directory === currentDirectory) return;
+            const command = directory === 'root'
+                ? `cd ${rootPath}`
+                : currentDirectory === 'root'
+                    ? `cd ${directory}`
+                    : `cd ${rootPath}\\${directory}`;
+            currentDirectory = directory;
+            runCommand(command);
+        }
+
+        function socialContent(fileName, includeFileName = false) {
+            const label = includeFileName
+                ? `${fileName}  ${fileContents[fileName]}`
+                : fileContents[fileName];
+            const url = socialLinks[fileName];
+            const element = document.createElement(url ? 'a' : 'span');
+            element.className = url ? 'social-link' : 'social-link-pending';
+            element.textContent = label;
+            if (url) {
+                element.href = url;
+                element.target = '_blank';
+                element.rel = 'noopener noreferrer';
+            }
+            return element;
+        }
+
+        function showSocial() {
+            if (currentDirectory === 'social') return;
+            changeDirectory('social');
+            runCommand('ls', socialListing());
+        }
+
+        function socialListing() {
+            const list = document.createDocumentFragment();
+            socialFiles.forEach(fileName => {
+                const row = document.createElement('div');
+                row.append(socialContent(fileName, true));
+                list.append(row);
+            });
+            return list;
+        }
+
+        function showFile(fileName, directory) {
+            changeDirectory(directory);
+            const output = directory === 'social'
+                ? socialContent(fileName)
+                : fileContents[fileName] || 'File not found.';
+            runCommand(`cat ${fileName}`, output);
+        }
+
+        function youtubePlaylistEmbedUrl(url) {
+            try {
+                const parsed = new URL(url);
+                if (!['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com'].includes(parsed.hostname)) return '';
+                const playlistId = parsed.searchParams.get('list');
+                if (!playlistId || !/^[\w-]+$/.test(playlistId)) return '';
+                return `https://www.youtube.com/embed?listType=playlist&list=${encodeURIComponent(playlistId)}`;
+            } catch {
+                return '';
+            }
+        }
+
+        function loadYouTubeApi() {
+            if (window.YT?.Player) return Promise.resolve();
+            if (!youtubeApiPromise) {
+                youtubeApiPromise = new Promise((resolve, reject) => {
+                    window.onYouTubeIframeAPIReady = resolve;
+                    const script = document.createElement('script');
+                    script.src = 'https://www.youtube.com/iframe_api';
+                    script.onerror = () => {
+                        youtubeApiPromise = null;
+                        reject(new Error('YouTube player API could not be loaded.'));
+                    };
+                    document.head.append(script);
+                });
+            }
+            return youtubeApiPromise;
+        }
+
+        function clearMusicFade() {
+            clearTimeout(musicFadeTimeout);
+            cancelAnimationFrame(musicFadeFrame);
+            musicFadeTimeout = null;
+            musicFadeFrame = null;
+        }
+
+        function fadeInMusic(player, session) {
+            if (session !== musicSession) return;
+            musicFadeStarted = true;
+            musicFadeTimeout = null;
+            player.setVolume(0);
+            player.unMute();
+            const startedAt = performance.now();
+            const step = now => {
+                if (session !== musicSession) return;
+                const progress = Math.min((now - startedAt) / 1500, 1);
+                const eased = progress * progress * (3 - 2 * progress);
+                player.setVolume(Math.round(40 * eased));
+                if (progress < 1) musicFadeFrame = requestAnimationFrame(step);
+                else musicFadeFrame = null;
+            };
+            musicFadeFrame = requestAnimationFrame(step);
+            setTimeout(() => {
+                if (session === musicSession && player.isMuted()) {
+                    document.getElementById('music-sound-button').hidden = false;
+                }
+            }, 250);
+        }
+
+        function enableMusicSound() {
+            if (!youtubePlayer) {
+                window.open(youtubePlaylistUrl, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            clearMusicFade();
+            document.getElementById('music-sound-button').hidden = true;
+            youtubePlayer.playVideo();
+            fadeInMusic(youtubePlayer, musicSession);
+        }
+
+        function connectYouTubePlayer(frame, session) {
+            loadYouTubeApi().then(() => {
+                if (session !== musicSession || !document.body.classList.contains('fancy-active')) return;
+                youtubePlayer = new YT.Player(frame, {
+                    events: {
+                        onReady: event => {
+                            if (session !== musicSession) return;
+                            event.target.mute();
+                            event.target.setVolume(0);
+                            event.target.playVideo();
+                        },
+                        onStateChange: event => {
+                            if (session !== musicSession) return;
+                            if (event.data === YT.PlayerState.PLAYING && !musicFadeStarted && musicFadeTimeout === null) {
+                                musicFadeTimeout = setTimeout(() => fadeInMusic(event.target, session), 2000);
+                            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                                clearTimeout(musicFadeTimeout);
+                                musicFadeTimeout = null;
+                            }
+                        },
+                        onAutoplayBlocked: () => {
+                            if (session === musicSession) document.getElementById('music-sound-button').hidden = false;
+                        }
+                    }
+                });
+            }).catch(() => {
+                if (session === musicSession) document.getElementById('music-sound-button').hidden = false;
+            });
+        }
+
+        function renderFancyMode() {
+            const names = {
+                'Modern.spotify': ['Spotify', '♫'],
+                'Modern.steam': ['Steam', '◇'],
+                'tistyse.github': ['GitHub', '⌘'],
+                'dev_morn.discord': ['Discord', '✦']
+            };
+            const socialGrid = document.getElementById('fancy-social-links');
+            socialGrid.replaceChildren();
+            socialFiles.forEach(fileName => {
+                const url = socialLinks[fileName];
+                const item = document.createElement(url ? 'a' : 'div');
+                item.className = 'fancy-social-item';
+                if (url) {
+                    item.href = url;
+                    item.target = '_blank';
+                    item.rel = 'noopener noreferrer';
+                }
+                const icon = document.createElement('span');
+                icon.className = 'social-icon';
+                icon.textContent = names[fileName]?.[1] || '↗';
+                icon.setAttribute('aria-hidden', 'true');
+                const text = document.createElement('span');
+                text.className = 'social-text';
+                const title = document.createElement('strong');
+                title.textContent = names[fileName]?.[0] || fileName;
+                const detail = document.createElement('small');
+                detail.textContent = fileContents[fileName];
+                text.append(title, detail);
+                const arrow = document.createElement('span');
+                arrow.className = 'social-arrow';
+                arrow.textContent = '↗';
+                arrow.setAttribute('aria-hidden', 'true');
+                item.append(icon, text, arrow);
+                socialGrid.append(item);
+            });
+
+            const player = document.getElementById('music-player');
+            const session = ++musicSession;
+            musicFadeStarted = false;
+            clearMusicFade();
+            document.getElementById('music-sound-button').hidden = true;
+            const embed = youtubePlaylistEmbedUrl(youtubePlaylistUrl);
+            player.replaceChildren();
+            if (embed) {
+                const frame = document.createElement('iframe');
+                const frameUrl = new URL(embed);
+                frameUrl.searchParams.set('enablejsapi', '1');
+                frameUrl.searchParams.set('autoplay', '1');
+                frameUrl.searchParams.set('mute', '1');
+                frameUrl.searchParams.set('playsinline', '1');
+                if (location.origin !== 'null') frameUrl.searchParams.set('origin', location.origin);
+                frame.src = frameUrl.href;
+                frame.title = 'YouTube playlist player';
+                frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                frame.allowFullscreen = true;
+                player.append(frame);
+                connectYouTubePlayer(frame, session);
+            } else {
+                const placeholder = document.createElement('div');
+                placeholder.className = 'music-placeholder';
+                placeholder.innerHTML = '<span aria-hidden="true">♪</span><strong>Music will be here soon.</strong><small>Please check back after I have picked something.</small>';
+                player.append(placeholder);
+            }
+        }
+
+        function enterFancyMode() {
+            renderFancyMode();
+            applyFancyTheme();
+            document.querySelector('.terminal').hidden = true;
+            document.getElementById('fancy-mode').hidden = false;
+            document.body.classList.add('fancy-active');
+            document.title = 'mdtk | Home';
+            window.scrollTo(0, 0);
+        }
+
+        async function startFancyMode(commandText) {
+            loadYouTubeApi().catch(() => {});
+            const launch = document.createElement('div');
+            launch.className = 'launch-output';
+            const status = document.createElement('div');
+            status.textContent = 'Starting mdtk.exe...';
+            const progress = document.createElement('div');
+            progress.className = 'launch-progress';
+            progress.setAttribute('role', 'progressbar');
+            progress.setAttribute('aria-label', 'Loading fancy mode');
+            progress.setAttribute('aria-valuemin', '0');
+            progress.setAttribute('aria-valuemax', '100');
+            launch.append(status, progress);
+            const updateProgress = count => {
+                progress.textContent = `[${'='.repeat(count)}${'-'.repeat(10 - count)}] ${count * 10}%`;
+                progress.setAttribute('aria-valuenow', String(count * 10));
+            };
+            updateProgress(0);
+            runCommand(commandText, launch);
+            document.getElementById('active-prompt').hidden = true;
+            launch.scrollIntoView({ block: 'end' });
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                updateProgress(10);
+            } else {
+                const steps = [
+                    [1, 110], [3, 310], [4, 130],
+                    [7, 360], [8, 180], [10, 260]
+                ];
+                for (const [count, delay] of steps) {
+                    await pause(delay);
+                    updateProgress(count);
+                }
+            }
+            const ready = document.createElement('div');
+            ready.textContent = 'Load complete.';
+            launch.append(ready);
+            await pause(400);
+            enterFancyMode();
+        }
+
+        function showTerminal() {
+            if (!document.getElementById('birthday-tracker').hidden) toggleBirthdayTracker();
+            musicSession += 1;
+            clearMusicFade();
+            youtubePlayer?.destroy();
+            youtubePlayer = null;
+            document.getElementById('fancy-mode').hidden = true;
+            document.body.classList.remove('fancy-active');
+            openAsTerminal();
+        }
+
+        function resolveDirectory(path) {
+            const normalized = path.replace(/\//g, '\\').replace(/\\+$/, '').toLowerCase();
+            if (normalized === '.' || normalized === currentPath().toLowerCase()) return currentDirectory;
+            if (normalized === '..') return currentDirectory === 'root' ? null : 'root';
+            if (normalized === rootPath.toLowerCase()) return 'root';
+            for (const directory of ['data', 'social']) {
+                if (normalized === `${rootPath}\\${directory}`.toLowerCase()) return directory;
+                if (currentDirectory === 'root' && normalized === directory) return directory;
+                if (currentDirectory !== 'root' && normalized === `..\\${directory}`) return directory;
+            }
+            return null;
+        }
+
+        function handleInput(event) {
+            if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+                event.preventDefault();
+                historyIndex = Math.max(0, Math.min(typedCommands.length,
+                    historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
+                event.currentTarget.value = typedCommands[historyIndex] || '';
+                return;
+            }
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            const text = event.currentTarget.value.trim();
+            if (text) typedCommands.push(text);
+            historyIndex = typedCommands.length;
+            executeCommand(text);
+        }
+
+        function executeCommand(text) {
+            if (!text) return runCommand('');
+            const normalizedCommand = text.toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+            if (normalizedCommand === "i'm feeling lucky") {
+                luckyCount += 1;
+                runCommand(text);
+                const url = luckyCount === 5
+                    ? luckyurl
+                    : 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+                window.open(url, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            const [name, ...args] = text.split(/\s+/);
+            const command = name.toLowerCase();
+            const argument = args.join(' ').replace(/^["']|["']$/g, '');
+
+            if (command === 'cd') {
+                const directory = resolveDirectory(argument);
+                if (!argument || directory === null) {
+                    return runCommand(text, `Path not found: ${argument || '(empty path)'}`);
+                }
+                currentDirectory = directory;
+                return runCommand(text);
+            }
+            if (command === 'cat' || command === 'type') {
+                const fileName = directoryFiles[currentDirectory].find(
+                    file => file.toLowerCase() === argument.toLowerCase()
+                );
+                if (!fileName) return runCommand(text, `File not found: ${argument}`);
+                return runCommand(text, currentDirectory === 'social'
+                    ? socialContent(fileName) : fileContents[fileName]);
+            }
+            if (command === 'ls' || command === 'dir') {
+                const output = currentDirectory === 'social'
+                    ? socialListing()
+                    : directoryFiles[currentDirectory].concat(
+                        currentDirectory === 'root' ? ['data', 'social'] : []
+                    ).join('\n');
+                return runCommand(text, output);
+            }
+            if (command === 'pwd') return runCommand(text, currentPath());
+            if (command === 'fancy-mode') {
+                return startFancyMode(text);
+            }
+            if (command === 'tree' && (!argument || argument.toLowerCase() === '/f')) {
+                return runCommand(text, 'C:.\n│   mdtk.readme\n│   README.md\n│\n├───data\n│       config.json\n│\n└───social\n        ' + socialFiles.join('\n        '));
+            }
+            if (command === 'help') {
+                return runCommand(text, 'Available commands: cd, cat, type, ls, dir, tree /F, pwd, help, fancy-mode');
+            }
+            runCommand(text, `Command not found: ${name}`);
+        }
+
+        document.getElementById('command-input').addEventListener('keydown', handleInput);
+        document.getElementById('fancy-theme-select').addEventListener('change', event => {
+            setFancyThemePreference(event.target.value);
+        });
+        applyFancyTheme();
+        countVisit();
+    </script>
 </body>
 </html>
