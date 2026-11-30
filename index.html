@@ -5,7 +5,7 @@
     <title>mdtk | Terminal</title>
     <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=terminal-retro-1">
-    <link rel="stylesheet" href="retro.css?v=fancy-theme-1">
+    <link rel="stylesheet" href="retro.css?v=bandcamp-1">
 </head>
 <body class="launcher-active">
     <div id="mode-launcher" class="mode-launcher">
@@ -120,7 +120,11 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
                         </section>
                         <section id="music" class="retro-section">
                             <h2><span aria-hidden="true">■</span> Music Corner</h2>
-                            <div class="retro-section-body"><p>A little music for goobers.</p><div id="music-player" class="music-player" aria-live="polite"></div><button id="music-sound-button" class="music-sound-button" type="button" onclick="enableMusicSound()" hidden>Play with sound</button></div>
+                            <div class="retro-section-body">
+                                <p>A little music for goobers.</p>
+                                <div id="music-player" class="music-player"></div>
+                                <p><a class="music-album-link" href="https://catbrainost.bandcamp.com/album/head-empty" target="_blank" rel="noopener noreferrer">Open Head Empty on Bandcamp ↗</a></p>
+                            </div>
                         </section>
                     </div>
                 </div>
@@ -129,6 +133,12 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
             <div class="retro-statusbar"><span>Rahh you can't see this lol blehhhh</span><span>◉ &nbsp; Internet</span></div>
         </div>
     </main>
+
+    <template id="music-player-template">
+        <iframe title="Head Empty by CatBrain OST on Bandcamp"
+            src="https://bandcamp.com/EmbeddedPlayer/album=3815153895/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/">
+        </iframe>
+    </template>
 
     <script>
         const fileContents = {
@@ -146,7 +156,6 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
             'tistyse.github': 'https://github.com/tistyse',
             'dev_morn.discord': 'https://discord.com/users/1156559068824076318'
         };
-        const youtubePlaylistUrl = 'https://youtube.com/playlist?list=PLlrGzRo3d_IW0ipMxPpjqjSoxncPFF-QW&si=o9OQs821TXIRG4mz';
         const visitorCounterWorkerUrl = 'https://mdtk-visitor-counter.tistyse.workers.dev';
         const isLocalPreview = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
         const socialFiles = Object.keys(socialLinks);
@@ -161,12 +170,6 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
         const luckyurl = atob('aHR0cHM6Ly9jYXRzLWludHJvZHVjdGlvbi5zdHJhdy5wYWdlLw==');
         const typedCommands = [];
         let historyIndex = 0;
-        let youtubeApiPromise;
-        let youtubePlayer = null;
-        let musicSession = 0;
-        let musicFadeTimeout = null;
-        let musicFadeFrame = null;
-        let musicFadeStarted = false;
         let birthdayFrame = null;
         let terminalStarted = false;
         const fancyThemeStorageKey = 'mdtk-fancy-theme';
@@ -422,106 +425,6 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
             runCommand(`cat ${fileName}`, output);
         }
 
-        function youtubePlaylistEmbedUrl(url) {
-            try {
-                const parsed = new URL(url);
-                if (!['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com'].includes(parsed.hostname)) return '';
-                const playlistId = parsed.searchParams.get('list');
-                if (!playlistId || !/^[\w-]+$/.test(playlistId)) return '';
-                return `https://www.youtube.com/embed?listType=playlist&list=${encodeURIComponent(playlistId)}`;
-            } catch {
-                return '';
-            }
-        }
-
-        function loadYouTubeApi() {
-            if (window.YT?.Player) return Promise.resolve();
-            if (!youtubeApiPromise) {
-                youtubeApiPromise = new Promise((resolve, reject) => {
-                    window.onYouTubeIframeAPIReady = resolve;
-                    const script = document.createElement('script');
-                    script.src = 'https://www.youtube.com/iframe_api';
-                    script.onerror = () => {
-                        youtubeApiPromise = null;
-                        reject(new Error('YouTube player API could not be loaded.'));
-                    };
-                    document.head.append(script);
-                });
-            }
-            return youtubeApiPromise;
-        }
-
-        function clearMusicFade() {
-            clearTimeout(musicFadeTimeout);
-            cancelAnimationFrame(musicFadeFrame);
-            musicFadeTimeout = null;
-            musicFadeFrame = null;
-        }
-
-        function fadeInMusic(player, session) {
-            if (session !== musicSession) return;
-            musicFadeStarted = true;
-            musicFadeTimeout = null;
-            player.setVolume(0);
-            player.unMute();
-            const startedAt = performance.now();
-            const step = now => {
-                if (session !== musicSession) return;
-                const progress = Math.min((now - startedAt) / 1500, 1);
-                const eased = progress * progress * (3 - 2 * progress);
-                player.setVolume(Math.round(40 * eased));
-                if (progress < 1) musicFadeFrame = requestAnimationFrame(step);
-                else musicFadeFrame = null;
-            };
-            musicFadeFrame = requestAnimationFrame(step);
-            setTimeout(() => {
-                if (session === musicSession && player.isMuted()) {
-                    document.getElementById('music-sound-button').hidden = false;
-                }
-            }, 250);
-        }
-
-        function enableMusicSound() {
-            if (!youtubePlayer) {
-                window.open(youtubePlaylistUrl, '_blank', 'noopener,noreferrer');
-                return;
-            }
-            clearMusicFade();
-            document.getElementById('music-sound-button').hidden = true;
-            youtubePlayer.playVideo();
-            fadeInMusic(youtubePlayer, musicSession);
-        }
-
-        function connectYouTubePlayer(frame, session) {
-            loadYouTubeApi().then(() => {
-                if (session !== musicSession || !document.body.classList.contains('fancy-active')) return;
-                youtubePlayer = new YT.Player(frame, {
-                    events: {
-                        onReady: event => {
-                            if (session !== musicSession) return;
-                            event.target.mute();
-                            event.target.setVolume(0);
-                            event.target.playVideo();
-                        },
-                        onStateChange: event => {
-                            if (session !== musicSession) return;
-                            if (event.data === YT.PlayerState.PLAYING && !musicFadeStarted && musicFadeTimeout === null) {
-                                musicFadeTimeout = setTimeout(() => fadeInMusic(event.target, session), 2000);
-                            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-                                clearTimeout(musicFadeTimeout);
-                                musicFadeTimeout = null;
-                            }
-                        },
-                        onAutoplayBlocked: () => {
-                            if (session === musicSession) document.getElementById('music-sound-button').hidden = false;
-                        }
-                    }
-                });
-            }).catch(() => {
-                if (session === musicSession) document.getElementById('music-sound-button').hidden = false;
-            });
-        }
-
         function renderFancyMode() {
             const names = {
                 'Modern.spotify': ['Spotify', '♫'],
@@ -559,33 +462,8 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
                 socialGrid.append(item);
             });
 
-            const player = document.getElementById('music-player');
-            const session = ++musicSession;
-            musicFadeStarted = false;
-            clearMusicFade();
-            document.getElementById('music-sound-button').hidden = true;
-            const embed = youtubePlaylistEmbedUrl(youtubePlaylistUrl);
-            player.replaceChildren();
-            if (embed) {
-                const frame = document.createElement('iframe');
-                const frameUrl = new URL(embed);
-                frameUrl.searchParams.set('enablejsapi', '1');
-                frameUrl.searchParams.set('autoplay', '1');
-                frameUrl.searchParams.set('mute', '1');
-                frameUrl.searchParams.set('playsinline', '1');
-                if (location.origin !== 'null') frameUrl.searchParams.set('origin', location.origin);
-                frame.src = frameUrl.href;
-                frame.title = 'YouTube playlist player';
-                frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-                frame.allowFullscreen = true;
-                player.append(frame);
-                connectYouTubePlayer(frame, session);
-            } else {
-                const placeholder = document.createElement('div');
-                placeholder.className = 'music-placeholder';
-                placeholder.innerHTML = '<span aria-hidden="true">♪</span><strong>Music will be here soon.</strong><small>Please check back after I have picked something.</small>';
-                player.append(placeholder);
-            }
+            const musicTemplate = document.getElementById('music-player-template');
+            document.getElementById('music-player').replaceChildren(musicTemplate.content.cloneNode(true));
         }
 
         function enterFancyMode() {
@@ -599,7 +477,6 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
         }
 
         async function startFancyMode(commandText) {
-            loadYouTubeApi().catch(() => {});
             const launch = document.createElement('div');
             launch.className = 'launch-output';
             const status = document.createElement('div');
@@ -641,10 +518,7 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
 
         function showTerminal() {
             if (!document.getElementById('birthday-tracker').hidden) toggleBirthdayTracker();
-            musicSession += 1;
-            clearMusicFade();
-            youtubePlayer?.destroy();
-            youtubePlayer = null;
+            document.getElementById('music-player').replaceChildren();
             document.getElementById('fancy-mode').hidden = true;
             document.body.classList.remove('fancy-active');
             openAsTerminal();
