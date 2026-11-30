@@ -583,6 +583,18 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
             if (normalizedCommand === atob('MjV0aCBvZiBOb3YuIGF0IDc6MDggQU0gS1NU').toLowerCase()) {
                 return runCommand(text, atob('d2hlbiBpdCBhbGwgYmVnaW5uZWQ='));
             }
+            if (normalizedCommand === atob('enVtbXk=').toLowerCase()) {
+                return runCommand(text, atob('b25lIG9mIHJlYXNvbnMgd2h5IGFtIHN0aWxsIGFsaXZlIGxvbA=='));
+            }
+            if (normalizedCommand === atob('dG90YWxseQ==').toLowerCase()) {
+                return runCommand(text, atob('b25lIG9mIHJlYXNvbnMgd2h5IGFtIHN0aWxsIGFsaXZlIGxvbA=='));
+            }
+            if (normalizedCommand === atob('Z2xhaXZl').toLowerCase()) {
+                return runCommand(text, atob('b25lIG9mIHJlYXNvbnMgd2h5IGFtIHN0aWxsIGFsaXZlIGxvbA=='));
+            }
+            if (normalizedCommand === atob('d2FsZG8=').toLowerCase()) {
+                return runCommand(text, atob('b25lIG9mIHJlYXNvbnMgd2h5IGFtIHN0aWxsIGFsaXZlIGxvbA=='));
+            }
             const [name, ...args] = text.split(/\s+/);
             const command = name.toLowerCase();
             const argument = args.join(' ').replace(/^["']|["']$/g, '');
