@@ -607,7 +607,8 @@ thanks for visiting my little corner again, and I love you all ♡</p><p class="
                 currentDirectory = directory;
                 return runCommand(text);
             }
-            if (command === 'cat' || command === 'type') {
+            const readCommands = ['cat', 'type', 'gc', 'get-content'];
+            if (readCommands.includes(command.toLowerCase())) {
                 const fileName = directoryFiles[currentDirectory].find(
                     file => file.toLowerCase() === argument.toLowerCase()
                 );
